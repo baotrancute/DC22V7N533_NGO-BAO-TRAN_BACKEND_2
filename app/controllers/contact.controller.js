@@ -18,10 +18,6 @@ exports.create = async (req, res, next) => {
   }
 };
 
-exports.create = (req, res) => {
-    res.send({message: "create handler"});
-};
-
 exports.findAll = async (req, res, next) => {
     let document = [];
 
