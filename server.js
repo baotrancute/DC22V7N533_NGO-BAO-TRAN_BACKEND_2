@@ -1,6 +1,20 @@
 const app = require("./app");
 const config = require("./app/config");
 const MongoDB = require("./app/utils/mongodb.util");
+
+const session = require("express-session");
+const passport = require("passport");
+
+app.use(session({
+    secret: "contactbook_secret",
+    resave: false,
+    saveUninitialized: true
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+app.use("/api/users", require("./app/routes/user.route"));
 // start server
 async function startServer() {
     try {
